@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات المحل العربي — فاتورة وعرض سعر وحاسبة هامش ورابط واتساب في ملف واحد</title>
+<meta name="description" content="أربع أدوات عربية للمحلات الصغيرة في ملف واحد يعمل دون إنترنت: فاتورة قابلة للطباعة، عرض سعر، حاسبة هامش ربح، ومولّد رابط طلب واتساب. سعر الإطلاق 9 دولارات.">
+<style>
+:root{
+  --ink:#0c2b2e; --ink2:#11403f; --paper:#fdfaf2; --paper2:#f4ecd9;
+  --amber:#d97706; --amber2:#b45309; --green:#15803d; --muted:#52666a;
+  --line:#e3d9c2; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75}
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:20px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+/* header */
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{font-weight:800;font-size:1.15rem;color:var(--ink2)}
+.brand span{color:var(--amber2)}
+.bar .price-tag{font-weight:700;color:var(--ink2)}
+.bar .price-tag b{color:var(--amber2);font-size:1.25rem}
+
+/* hero */
+.hero{padding-block:52px 40px}
+.eyebrow{color:var(--amber2);font-weight:700;font-size:.95rem;margin-bottom:10px}
+h1{font-size:clamp(1.9rem,5.2vw,3.1rem);line-height:1.35;font-weight:800;max-width:18ch}
+.sub{margin-top:16px;font-size:1.12rem;color:var(--muted);max-width:56ch}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+.cta-row{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cta{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:1.1rem;
+  padding:15px 30px;border-radius:var(--radius);text-decoration:none;min-height:56px;
+  box-shadow:0 6px 0 #0f5c2c;transition:transform .15s ease,box-shadow .15s ease}
+.cta:hover{transform:translateY(2px);box-shadow:0 4px 0 #0f5c2c}
+.cta:active{transform:translateY(5px);box-shadow:0 1px 0 #0f5c2c}
+.cta-note{color:var(--muted);font-size:.95rem}
+.facts{margin-top:26px;display:grid;gap:8px;color:var(--ink2);font-weight:600}
+.facts li{list-style:none;padding-inline-start:28px;position:relative}
+.facts li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--green);font-weight:900}
+
+/* receipt card: the memorable element */
+.receipt{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 22px 30px;
+  box-shadow:0 18px 40px rgba(12,43,46,.13);position:relative;transform:rotate(-1.2deg)}
+.receipt::after{content:"";position:absolute;inset-inline:0;bottom:-9px;height:10px;
+  background:linear-gradient(-45deg,transparent 7px,#fff 0) 0 0/14px 14px repeat-x,
+             linear-gradient(45deg,transparent 7px,#fff 0) 7px 0/14px 14px repeat-x}
+.receipt h2{font-size:1.05rem;text-align:center;color:var(--ink2)}
+.receipt .shop{text-align:center;color:var(--muted);font-size:.9rem;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:12px}
+.receipt table{width:100%;border-collapse:collapse;font-size:.98rem}
+.receipt td{padding-block:5px}
+.receipt td:last-child{text-align:left;font-variant-numeric:tabular-nums;direction:ltr}
+.receipt .total{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;font-weight:800;font-size:1.12rem}
+.receipt .thanks{text-align:center;color:var(--muted);font-size:.88rem;margin-top:12px}
+.demo{margin-top:34px}
+.demo img{width:100%;max-width:340px;display:block;margin-inline:auto;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px rgba(12,43,46,.16)}
+.demo figcaption{text-align:center;color:var(--muted);font-size:.92rem;margin-top:10px}
+
+/* tools */
+section{padding-block:44px}
+section.alt{background:var(--paper2);border-block:1px solid var(--line)}
+h2.sec{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:800;margin-bottom:8px}
+.lead{color:var(--muted);max-width:62ch;margin-bottom:28px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.tool{background:#fff;border:1px solid var(--line);border-top:5px solid var(--ink2);border-radius:var(--radius);padding:22px}
+.tool:nth-child(2){border-top-color:var(--amber)}
+.tool:nth-child(3){border-top-color:var(--green)}
+.tool:nth-child(4){border-top-color:#0e7490}
+.tool h3{font-size:1.15rem;margin-bottom:8px}
+.tool p{color:var(--muted)}
+.tool .out{margin-top:12px;font-weight:700;color:var(--ink2)}
+
+/* steps + scope */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;
+  width:38px;height:38px;border-radius:50%;background:var(--ink2);color:#fff;font-weight:800;margin-bottom:12px}
+.step p{color:var(--muted)}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.scope div{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.scope h3{margin-bottom:10px}
+.scope li{margin-inline-start:20px;color:var(--muted);margin-bottom:6px}
+
+/* price */
+.price-box{background:var(--ink);color:#f7f2e2;border-radius:20px;padding:38px 30px;text-align:center}
+.price-box .amount{font-size:3.4rem;font-weight:900;line-height:1.1}
+.price-box .amount small{font-size:1.2rem;font-weight:700;color:#fbbf24}
+.price-box p{color:#cbd8d4;max-width:52ch;margin:12px auto 24px}
+.price-box .cta{box-shadow:0 6px 0 #0a3d1e}
+.price-box .pay{margin-top:18px;font-size:.95rem;color:#a9beb8}
+
+footer{padding-block:30px;border-top:1px solid var(--line);color:var(--muted);font-size:.94rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+@media (max-width:760px){
+  .hero-grid{grid-template-columns:1fr}
+  .scope{grid-template-columns:1fr}
+  .receipt{transform:none;max-width:420px;margin-inline:auto;width:100%}
+  .cta{width:100%;text-align:center}
+  .bar .price-tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cta{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">أدوات المحل <span>العربي</span></div>
+    <div class="price-tag">سعر الإطلاق <b>9$</b> مرة واحدة</div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">للمحلات والمتاجر الصغيرة العربية</p>
+        <h1>فاتورة محلك جاهزة للطباعة قبل ما يبرد الشاي</h1>
+        <p class="sub">أربع أدوات عربية في ملف واحد يعمل على هاتفك دون إنترنت: فاتورة، عرض سعر، حاسبة هامش ربح، ورابط طلب واتساب لزبائنك. افتح الملف واشتغل، بياناتك لا تغادر جهازك.</p>
+        <div class="cta-row">
+          <a class="cta" href="https://wa.me/967771796368?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%209%24">اطلب عبر واتساب بـ9$</a>
+          <span class="cta-note">دفع مرة واحدة، بلا اشتراك شهري</span>
+        </div>
+        <ul class="facts">
+          <li>يعمل دون إنترنت بعد تنزيله مرة واحدة</li>
+          <li>لا حساب ولا تثبيت، ملف واحد يفتح في أي متصفح</li>
+          <li>عربي كامل من اليمين لليسار، مصمم للهاتف أولاً</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="receipt" aria-label="مثال توضيحي لفاتورة">
+          <h2>فاتورة بيع</h2>
+          <p class="shop">مثال توضيحي — اسم محلك هنا</p>
+          <table>
+            <tr><td>سكر 1 كجم × 2</td><td>3.00</td></tr>
+            <tr><td>أرز 5 كجم × 1</td><td>6.50</td></tr>
+            <tr><td>زيت 1.5 لتر × 1</td><td>2.75</td></tr>
+          </table>
+          <table class="total"><tr><td>الإجمالي</td><td>12.25</td></tr></table>
+          <p class="thanks">شكراً لزيارتكم</p>
+        </div>
+        <figure class="demo">
+          <img src="demo.png" alt="لقطة شاشة فعلية لأدوات المحل العربي على الهاتف" width="420" height="860" loading="lazy">
+          <figcaption>لقطة فعلية من المنتج على شاشة هاتف</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2 class="sec">أربع أدوات، كل واحدة تحل وجعاً يومياً</h2>
+      <p class="lead">صاحب المحل لا يحتاج نظاماً معقداً. يحتاج فاتورة نظيفة، وسعراً يعرف ربحه، وطريقة يطلب بها الزبون بسرعة.</p>
+      <div class="tools">
+        <article class="tool">
+          <h3>فاتورة قابلة للطباعة</h3>
+          <p>اكتب الأصناف والكميات، والإجمالي يحسب نفسه. اطبعها أو احفظها PDF وأرسلها للزبون.</p>
+          <p class="out">المخرج: فاتورة عربية مرتبة باسم محلك</p>
+        </article>
+        <article class="tool">
+          <h3>عرض سعر سريع</h3>
+          <p>للزبون الذي يسأل «بكم تبيع لي جملة؟» جهّز عرضاً واضحاً بالبنود والأسعار في دقائق.</p>
+          <p class="out">المخرج: عرض سعر جاهز للإرسال</p>
+        </article>
+        <article class="tool">
+          <h3>حاسبة هامش الربح</h3>
+          <p>أدخل سعر الشراء وسعر البيع، واعرف ربحك ونسبته قبل أن توافق على خصم يأكل هامشك.</p>
+          <p class="out">المخرج: الربح والهامش برقم واضح</p>
+        </article>
+        <article class="tool">
+          <h3>رابط طلب واتساب</h3>
+          <p>ولّد رابطاً يفتح محادثة واتساب برسالة طلب جاهزة، وضعه في حساباتك أو على واجهة المحل.</p>
+          <p class="out">المخرج: رابط طلب يختصر أسئلة الزبائن</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="sec">كيف تستلم وتشتغل؟</h2>
+      <p class="lead">ثلاث خطوات، ولا خطوة منها تحتاج خبرة تقنية.</p>
+      <div class="steps">
+        <div class="step"><h3>اطلب عبر واتساب</h3><p>اضغط زر الطلب، ونتفق على طريقة الدفع المناسبة لبلدك: حوالة أو تحويل محلي.</p></div>
+        <div class="step"><h3>استلم الملف</h3><p>يصلك ملف واحد مضغوط. افتحه في متصفح هاتفك أو حاسوبك مباشرة.</p></div>
+        <div class="step"><h3>اشتغل دون إنترنت</h3><p>من أول فاتورة، كل شيء على جهازك. لا خادم يتعطل ولا بيانات تخرج من محلك.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2 class="sec">ما يشمله الشراء، وما لا يشمله</h2>
+      <p class="lead">نقولها بوضوح قبل الدفع، حتى لا تتفاجأ بعده.</p>
+      <div class="scope">
+        <div>
+          <h3>يشمل</h3>
+          <ul>
+            <li>الأدوات الأربع في ملف واحد يعمل دون إنترنت</li>
+            <li>استخدام تجاري لمحل واحد</li>
+            <li>دعم عبر واتساب لأسئلة التشغيل الأولى</li>
+          </ul>
+        </div>
+        <div>
+          <h3>لا يشمل</h3>
+          <ul>
+            <li>نظام مخزون أو محاسبة كاملة</li>
+            <li>إعادة بيع الملف نفسه أو توزيعه</li>
+            <li>تعديلات برمجية خاصة، تُطلب خدمة منفصلة</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="price-box">
+        <div class="amount">9$ <small>سعر الإطلاق</small></div>
+        <p>دفعة واحدة مقابل أدوات تستعملها كل يوم في محلك. إن لم يعمل الملف على جهازك ولم نصلح المشكلة معاً، نعيد لك مبلغك.</p>
+        <a class="cta" href="https://wa.me/967771796368?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%209%24">اطلب عبر واتساب الآن</a>
+        <p class="pay">الدفع بحوالة أو تحويل محلي نتفق عليه في المحادثة قبل أي مبلغ</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>أدوات المحل العربي — منتج رقمي عربي للمحلات الصغيرة</span>
+    <span>للطلب والدعم: واتساب ‎+967 771 796 368‎</span>
+  </div>
+</footer>
+
+</body>
+</html>
