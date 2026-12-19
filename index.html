@@ -5,107 +5,200 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أدوات المحل العربي — فاتورة وعرض سعر وحاسبة هامش ورابط واتساب في ملف واحد</title>
 <meta name="description" content="أربع أدوات عربية للمحلات الصغيرة في ملف واحد يعمل دون إنترنت: فاتورة قابلة للطباعة، عرض سعر، حاسبة هامش ربح، ومولّد رابط طلب واتساب. سعر الإطلاق 9 دولارات.">
+<meta name="theme-color" content="#11403f">
+<meta property="og:title" content="أدوات المحل العربي — أربع أدوات في ملف واحد">
+<meta property="og:description" content="فاتورة للطباعة، عرض سعر، حاسبة هامش، ورابط طلب واتساب. يعمل دون إنترنت، 9$ مرة واحدة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alrfide.github.io/arabic-shop-toolkit/">
+<meta property="og:image" content="https://alrfide.github.io/arabic-shop-toolkit/demo.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 26l4-16h40l4 16a8 8 0 0 1-16 0 8 8 0 0 1-16 0 8 8 0 0 1-16 0z' fill='%23b45309'/%3E%3Cpath d='M14 34v20h36V34' fill='none' stroke='%2311403f' stroke-width='4'/%3E%3C/svg%3E">
 <style>
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/plex-arabic-400.woff) format("woff")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(fonts/plex-arabic-700.woff) format("woff")}
+@font-face{font-family:Amiri;font-weight:700;font-display:swap;src:url(fonts/amiri-bold.woff) format("woff")}
 :root{
-  --ink:#0c2b2e; --ink2:#11403f; --paper:#fdfaf2; --paper2:#f4ecd9;
-  --amber:#d97706; --amber2:#b45309; --green:#15803d; --muted:#52666a;
-  --line:#e3d9c2; --radius:14px;
+ --ink:#0d2f2c;--ink2:#11403f;--paper:#fdfaf2;--paper2:#f4ecd9;--card:#fff;
+ --amber:#b45309;--amber-soft:#fdeeda;--green:#14713c;--green2:#0f5c2c;
+ --muted:#4d605e;--line:#e0d4b8;--clay:#a83a22;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75}
-.wrap{max-width:1040px;margin-inline:auto;padding-inline:20px}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;background:var(--paper);
+ color:var(--ink);line-height:1.75;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(17,64,63,.04) 35px 36px)}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:22px;position:relative;z-index:1}
+svg.ic{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
-/* header */
-header{border-bottom:1px solid var(--line);background:var(--paper)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
-.brand{font-weight:800;font-size:1.15rem;color:var(--ink2)}
-.brand span{color:var(--amber2)}
-.bar .price-tag{font-weight:700;color:var(--ink2)}
-.bar .price-tag b{color:var(--amber2);font-size:1.25rem}
+header{position:sticky;top:0;z-index:30;background:rgba(253,250,242,.93);backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:13px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink2)}
+.brand .mark{width:42px;height:42px}
+.brand b{font-family:Amiri,serif;font-size:25px;line-height:1.15;display:block}
+.brand small{display:block;font-size:12px;color:var(--amber);font-weight:700}
+nav.top{display:flex;gap:22px;align-items:center}
+nav.top a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15.5px;padding:12px 2px}
+nav.top a:hover{color:var(--amber)}
+.top-cta{background:var(--green);color:#fff!important;padding:10px 20px;border-radius:8px}
+.top-cta:hover{background:var(--green2)}
 
 /* hero */
-.hero{padding-block:52px 40px}
-.eyebrow{color:var(--amber2);font-weight:700;font-size:.95rem;margin-bottom:10px}
-h1{font-size:clamp(1.9rem,5.2vw,3.1rem);line-height:1.35;font-weight:800;max-width:18ch}
-.sub{margin-top:16px;font-size:1.12rem;color:var(--muted);max-width:56ch}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
-.cta-row{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.cta{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:1.1rem;
-  padding:15px 30px;border-radius:var(--radius);text-decoration:none;min-height:56px;
-  box-shadow:0 6px 0 #0f5c2c;transition:transform .15s ease,box-shadow .15s ease}
-.cta:hover{transform:translateY(2px);box-shadow:0 4px 0 #0f5c2c}
-.cta:active{transform:translateY(5px);box-shadow:0 1px 0 #0f5c2c}
-.cta-note{color:var(--muted);font-size:.95rem}
-.facts{margin-top:26px;display:grid;gap:8px;color:var(--ink2);font-weight:600}
-.facts li{list-style:none;padding-inline-start:28px;position:relative}
-.facts li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--green);font-weight:900}
+.hero{padding-block:42px 42px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}
+.audience{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
+ border-radius:999px;padding:6px 16px;font-size:14.5px;font-weight:700;color:var(--ink2)}
+.audience .dot{width:9px;height:9px;border-radius:50%;background:var(--amber)}
+h1{font-size:clamp(30px,5vw,58px);text-wrap:balance;line-height:1.32;font-weight:700;color:var(--ink2);margin:20px 0 16px}
+h1 .hl{color:inherit;background:linear-gradient(transparent 74%,rgba(251,191,36,.42) 74%,rgba(251,191,36,.42) 95%,transparent 95%);padding:0 2px}
+.sub{font-size:clamp(17px,2vw,20px);color:#31443f;max-width:580px}
+.cta-row{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;font-weight:700;
+ font-size:18px;padding:15px 30px;border-radius:10px;text-decoration:none;min-height:58px;
+ box-shadow:0 6px 0 var(--green2);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--green2)}
+.cta:active{transform:translateY(5px);box-shadow:0 1px 0 var(--green2)}
+.cta .ic{width:22px;height:22px}
+.cta-note{color:var(--muted);font-size:15px}
+.facts{margin-top:26px;display:grid;gap:11px}
+.facts li{list-style:none;display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
+.facts .ic{color:var(--green);width:22px;height:22px;margin-top:4px}
+.facts b{color:var(--ink2)}
 
-/* receipt card: the memorable element */
-.receipt{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 22px 30px;
-  box-shadow:0 18px 40px rgba(12,43,46,.13);position:relative;transform:rotate(-1.2deg)}
+/* hero visual: live receipt + real phone screenshot */
+.hero-visual{position:relative;min-height:540px;overflow:clip}
+.receipt{position:absolute;top:0;inset-inline-start:0;width:min(400px,82%);background:#fff;border:1.5px solid var(--line);
+ border-radius:8px;padding:24px 24px 32px;box-shadow:0 20px 42px rgba(13,47,44,.15);transform:rotate(-1.6deg);z-index:2}
 .receipt::after{content:"";position:absolute;inset-inline:0;bottom:-9px;height:10px;
-  background:linear-gradient(-45deg,transparent 7px,#fff 0) 0 0/14px 14px repeat-x,
-             linear-gradient(45deg,transparent 7px,#fff 0) 7px 0/14px 14px repeat-x}
-.receipt h2{font-size:1.05rem;text-align:center;color:var(--ink2)}
-.receipt .shop{text-align:center;color:var(--muted);font-size:.9rem;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:12px}
-.receipt table{width:100%;border-collapse:collapse;font-size:.98rem}
-.receipt td{padding-block:5px}
-.receipt td:last-child{text-align:left;font-variant-numeric:tabular-nums;direction:ltr}
-.receipt .total{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;font-weight:800;font-size:1.12rem}
-.receipt .thanks{text-align:center;color:var(--muted);font-size:.88rem;margin-top:12px}
-.demo{margin-top:34px}
-.demo img{width:100%;max-width:340px;display:block;margin-inline:auto;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px rgba(12,43,46,.16)}
-.demo figcaption{text-align:center;color:var(--muted);font-size:.92rem;margin-top:10px}
+ background:linear-gradient(-45deg,transparent 7px,#fff 0) 0 0/14px 14px repeat-x,
+            linear-gradient(45deg,transparent 7px,#fff 0) 7px 0/14px 14px repeat-x}
+.receipt h2{font-size:19px;text-align:center;color:var(--ink2)}
+.receipt .shop{text-align:center;color:var(--muted);font-size:13.5px;border-bottom:2px dashed var(--line);
+ padding-bottom:11px;margin-bottom:11px}
+.receipt table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.receipt td{padding:6px 2px;font-size:16px}
+.receipt td.n{text-align:left;direction:ltr;white-space:nowrap}
+.receipt .total{border-top:2px dashed var(--line);margin-top:9px;padding-top:10px;font-weight:700;font-size:19px;color:var(--ink2)}
+.receipt .thanks{text-align:center;color:var(--muted);font-size:13.5px;margin-top:11px}
+.stamp{position:absolute;z-index:4;top:252px;inset-inline-start:8px;transform:rotate(-9deg);
+ border:3px double var(--clay);color:var(--clay);border-radius:10px;padding:5px 18px;font-weight:700;
+ font-size:19px;background:rgba(255,255,255,.82)}
+.phone{position:absolute;bottom:0;inset-inline-end:0;width:min(218px,48%);z-index:3;transform:rotate(2.2deg)}
+.phone img{width:100%;height:430px;object-fit:cover;object-position:top;display:block;border:6px solid var(--ink2);border-radius:26px;
+ box-shadow:0 22px 44px rgba(13,47,44,.28)}
+.phone figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:9px;font-weight:700}
 
-/* tools */
-section{padding-block:44px}
-section.alt{background:var(--paper2);border-block:1px solid var(--line)}
-h2.sec{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:800;margin-bottom:8px}
-.lead{color:var(--muted);max-width:62ch;margin-bottom:28px}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.tool{background:#fff;border:1px solid var(--line);border-top:5px solid var(--ink2);border-radius:var(--radius);padding:22px}
-.tool:nth-child(2){border-top-color:var(--amber)}
-.tool:nth-child(3){border-top-color:var(--green)}
-.tool:nth-child(4){border-top-color:#0e7490}
-.tool h3{font-size:1.15rem;margin-bottom:8px}
-.tool p{color:var(--muted)}
-.tool .out{margin-top:12px;font-weight:700;color:var(--ink2)}
+section{padding-block:52px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.sec-head .rule{flex:1;border-top:2px solid var(--line);transform:translateY(-8px)}
+h2.sec{font-size:clamp(27px,3.8vw,40px);text-wrap:balance;color:var(--ink2);line-height:1.32}
+.lead{color:#31443f;max-width:700px;margin-bottom:30px;font-size:17px}
 
-/* steps + scope */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;counter-reset:step}
-.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;
-  width:38px;height:38px;border-radius:50%;background:var(--ink2);color:#fff;font-weight:800;margin-bottom:12px}
-.step p{color:var(--muted)}
-.scope{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.scope div{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.scope h3{margin-bottom:10px}
-.scope li{margin-inline-start:20px;color:var(--muted);margin-bottom:6px}
+/* tools as a shop ledger, not four identical cards */
+.ledger{border-top:3px solid var(--ink2)}
+.tool{display:grid;grid-template-columns:58px 1fr auto;gap:20px;align-items:start;padding:26px 8px;
+ border-bottom:1px solid var(--line);transition:background .2s}
+.tool:hover{background:rgba(255,255,255,.7)}
+.tool .badge{width:54px;height:54px;border:2px solid var(--ink2);border-radius:50%;display:grid;place-items:center;
+ color:var(--ink2);background:var(--card)}
+.tool:nth-child(2) .badge{border-color:var(--amber);color:var(--amber)}
+.tool:nth-child(3) .badge{border-color:var(--green);color:var(--green)}
+.tool:nth-child(4) .badge{border-color:var(--clay);color:var(--clay)}
+.tool h3{font-size:22px;color:var(--ink2);margin-bottom:3px}
+.tool p{max-width:700px;color:#31443f}
+.tool .out{font-weight:700;color:var(--amber);white-space:nowrap;border:1.5px solid #e8c48f;background:var(--amber-soft);
+ border-radius:999px;padding:4px 16px;font-size:14.5px;margin-top:5px}
 
-/* price */
-.price-box{background:var(--ink);color:#f7f2e2;border-radius:20px;padding:38px 30px;text-align:center}
-.price-box .amount{font-size:3.4rem;font-weight:900;line-height:1.1}
-.price-box .amount small{font-size:1.2rem;font-weight:700;color:#fbbf24}
-.price-box p{color:#cbd8d4;max-width:52ch;margin:12px auto 24px}
-.price-box .cta{box-shadow:0 6px 0 #0a3d1e}
-.price-box .pay{margin-top:18px;font-size:.95rem;color:#a9beb8}
+/* live demo */
+.demo-box{background:var(--ink2);color:#e9f2ee;border-radius:14px;padding:40px;box-shadow:10px 10px 0 #e8c48f}
+.demo-box h2{color:#fff;font-size:clamp(25px,3.4vw,36px)}
+.demo-box .lead{color:#c3d8d0;margin-bottom:26px}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.demo-panel{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.22);border-radius:12px;padding:24px}
+.demo-panel h3{color:#fbbf24;font-size:19px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.demo-panel label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px;color:#dbe9e2}
+.demo-panel input{width:100%;font:inherit;padding:11px 14px;border-radius:9px;border:1.5px solid var(--line);
+ background:var(--paper);color:var(--ink);min-height:50px;font-variant-numeric:tabular-nums}
+.demo-result{margin-top:20px;border-top:2px dashed rgba(255,255,255,.3);padding-top:16px}
+.demo-result .rowline{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:16.5px}
+.demo-result .rowline b{font-variant-numeric:tabular-nums;direction:ltr}
+.demo-result .grand{font-size:21px;font-weight:700;color:#fff}
+.demo-result .grand b{color:#fbbf24;font-size:27px}
+.mini-items{display:grid;gap:10px}
+.mini-item{display:grid;grid-template-columns:1fr 74px 96px;gap:9px;align-items:end}
+.mini-item label{margin:0 0 5px;font-size:13.5px}
 
-footer{padding-block:30px;border-top:1px solid var(--line);color:var(--muted);font-size:.94rem}
+/* steps path */
+.steps{position:relative;display:grid;max-width:840px}
+.steps::before{content:"";position:absolute;inset-inline-start:26px;top:16px;bottom:16px;border-inline-start:2.5px dashed #e8c48f}
+.step{position:relative;display:grid;grid-template-columns:54px 1fr;gap:20px;padding:18px 0}
+.step .badge{width:54px;height:54px;border-radius:50%;background:var(--ink2);color:#fff;display:grid;place-items:center;z-index:1}
+.step h3{color:var(--ink2);font-size:20px;margin:2px 0 3px}
+.step p{max-width:660px;color:#31443f}
+
+/* scope */
+.scope{display:grid;grid-template-columns:1fr 1fr;border:2.5px solid var(--ink2);border-radius:12px;overflow:hidden}
+.scope>div{padding:30px}
+.scope .yes{background:var(--card)}
+.scope .no{background:var(--paper2)}
+.scope h3{font-size:21px;color:var(--ink2);margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.scope li{list-style:none;display:flex;gap:11px;margin-bottom:11px;align-items:flex-start}
+.scope .ic{width:21px;height:21px;margin-top:5px}
+.scope .yes .ic{color:var(--green)}
+.scope .no .ic{color:var(--clay)}
+
+/* price as a big receipt */
+.price-wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.price-copy h2{font-size:clamp(27px,3.8vw,40px);color:var(--ink2);line-height:1.35;margin-bottom:12px}
+.price-copy p{color:#31443f;font-size:17px;max-width:520px}
+.price-copy .guarantee{display:flex;gap:12px;margin-top:22px;background:var(--amber-soft);border:1.5px solid #e8c48f;
+ border-radius:12px;padding:16px 18px;max-width:520px}
+.price-copy .guarantee .ic{color:var(--amber);margin-top:3px}
+.price-receipt{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:30px 30px 38px;position:relative;
+ box-shadow:0 20px 42px rgba(13,47,44,.14);transform:rotate(-1deg);text-align:center}
+.price-receipt::after{content:"";position:absolute;inset-inline:0;bottom:-9px;height:10px;
+ background:linear-gradient(-45deg,transparent 7px,#fff 0) 0 0/14px 14px repeat-x,
+            linear-gradient(45deg,transparent 7px,#fff 0) 7px 0/14px 14px repeat-x}
+.price-receipt .r-title{color:var(--muted);font-weight:700;border-bottom:2px dashed var(--line);padding-bottom:12px}
+.price-receipt table{width:100%;border-collapse:collapse;margin:14px 0;text-align:right}
+.price-receipt td{padding:6px 2px}
+.price-receipt td.n{text-align:left;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-receipt .amount{font-size:64px;font-weight:700;color:var(--ink2);line-height:1.15;border-top:2px dashed var(--line);padding-top:14px}
+.price-receipt .amount small{font-size:19px;color:var(--amber)}
+.price-receipt .cta{width:100%;justify-content:center;margin-top:18px}
+.price-receipt .pay{margin-top:15px;font-size:14.5px;color:var(--muted)}
+
+footer{padding-block:32px 96px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.sticky-bar{display:none}
 
-@media (max-width:760px){
-  .hero-grid{grid-template-columns:1fr}
-  .scope{grid-template-columns:1fr}
-  .receipt{transform:none;max-width:420px;margin-inline:auto;width:100%}
-  .cta{width:100%;text-align:center}
-  .bar .price-tag{display:none}
+@media(max-width:920px){
+ nav.top{display:none}
+ .hero-grid,.demo-grid,.price-wrap{grid-template-columns:1fr}
+ .hero-visual{min-height:520px;max-width:540px;margin:auto;width:100%}
+ .demo-box{padding:28px 18px}
+ .scope{grid-template-columns:1fr}
+ .tool{grid-template-columns:50px 1fr;gap:15px}
+ .tool .out{grid-column:2;justify-self:start}
+ .sticky-bar{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:50;gap:14px;align-items:center;
+  background:rgba(253,250,242,.97);border-top:2px solid var(--ink2);
+  padding:11px 16px calc(11px + env(safe-area-inset-bottom))}
+ .sticky-bar .p{font-weight:700;color:var(--ink2);line-height:1.35}
+ .sticky-bar .p b{font-size:22px;color:var(--amber)}
+ .sticky-bar .p small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+ .sticky-bar a{flex:1;text-align:center;background:var(--green);color:#fff;text-decoration:none;font-weight:700;
+  font-size:17px;padding:14px;border-radius:9px;min-height:52px}
 }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .cta{transition:none}
+@media(max-width:430px){
+ .hero-visual{min-height:470px}
+ .stamp{top:212px;font-size:16px}
+ .mini-item{grid-template-columns:1fr 62px 82px}
+ .price-receipt .amount{font-size:52px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
@@ -113,120 +206,200 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 
 <header>
   <div class="wrap bar">
-    <div class="brand">أدوات المحل <span>العربي</span></div>
-    <div class="price-tag">سعر الإطلاق <b>9$</b> مرة واحدة</div>
+    <a class="brand" href="#" aria-label="أدوات المحل العربي">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26l4-16h40l4 16a8 8 0 0 1-16 0 8 8 0 0 1-16 0 8 8 0 0 1-16 0z" fill="#b45309"/><path d="M14 34v20h36V34" fill="none" stroke="#11403f" stroke-width="4"/><path d="M26 54V42h12v12" fill="none" stroke="#11403f" stroke-width="4"/></svg>
+      <span><b>أدوات المحل العربي</b><small>أربع أدوات في ملف واحد — دون إنترنت</small></span>
+    </a>
+    <nav class="top" aria-label="أقسام الصفحة">
+      <a href="#tools">الأدوات</a>
+      <a href="#demo">جرّب بنفسك</a>
+      <a href="#price">السعر</a>
+      <a class="top-cta" href="https://wa.me/967771796368?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%209%24">اطلب بـ9$</a>
+    </nav>
   </div>
 </header>
 
 <main>
   <div class="wrap hero">
     <div class="hero-grid">
-      <div>
-        <p class="eyebrow">للمحلات والمتاجر الصغيرة العربية</p>
-        <h1>فاتورة محلك جاهزة للطباعة قبل ما يبرد الشاي</h1>
+      <div class="hero-copy">
+        <p class="audience"><span class="dot"></span>للمحلات والمتاجر الصغيرة العربية</p>
+        <h1>فاتورة محلك جاهزة للطباعة <span class="hl">قبل ما يبرد الشاي</span></h1>
         <p class="sub">أربع أدوات عربية في ملف واحد يعمل على هاتفك دون إنترنت: فاتورة، عرض سعر، حاسبة هامش ربح، ورابط طلب واتساب لزبائنك. افتح الملف واشتغل، بياناتك لا تغادر جهازك.</p>
         <div class="cta-row">
-          <a class="cta" href="https://wa.me/967771796368?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%209%24">اطلب عبر واتساب بـ9$</a>
+          <a class="cta" href="https://wa.me/967771796368?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%209%24">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
+            اطلب عبر واتساب بـ9$</a>
           <span class="cta-note">دفع مرة واحدة، بلا اشتراك شهري</span>
         </div>
         <ul class="facts">
-          <li>يعمل دون إنترنت بعد تنزيله مرة واحدة</li>
-          <li>لا حساب ولا تثبيت، ملف واحد يفتح في أي متصفح</li>
-          <li>عربي كامل من اليمين لليسار، مصمم للهاتف أولاً</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></svg><span><b>يعمل دون إنترنت</b> بعد تنزيله مرة واحدة</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>جاهز فوراً</b> — ملف واحد يفتح في أي متصفح</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg><span><b>عربي كامل</b> من اليمين لليسار، مصمم للهاتف أولاً</span></li>
         </ul>
       </div>
 
-      <div>
-        <div class="receipt" aria-label="مثال توضيحي لفاتورة">
+      <div class="hero-visual" aria-label="مثال فاتورة ولقطة حقيقية من المنتج">
+        <div class="receipt" id="hero-receipt">
           <h2>فاتورة بيع</h2>
           <p class="shop">مثال توضيحي — اسم محلك هنا</p>
           <table>
-            <tr><td>سكر 1 كجم × 2</td><td>3.00</td></tr>
-            <tr><td>أرز 5 كجم × 1</td><td>6.50</td></tr>
-            <tr><td>زيت 1.5 لتر × 1</td><td>2.75</td></tr>
+            <tr><td>سكر 1 كجم × 2</td><td class="n">3.00</td></tr>
+            <tr><td>أرز 5 كجم × 1</td><td class="n">6.50</td></tr>
+            <tr><td>زيت 1.5 لتر × 1</td><td class="n">2.75</td></tr>
           </table>
-          <table class="total"><tr><td>الإجمالي</td><td>12.25</td></tr></table>
+          <table class="total"><tr><td>الإجمالي</td><td class="n">12.25</td></tr></table>
           <p class="thanks">شكراً لزيارتكم</p>
         </div>
-        <figure class="demo">
-          <img src="demo.png" alt="لقطة شاشة فعلية لأدوات المحل العربي على الهاتف" width="420" height="860" loading="lazy">
-          <figcaption>لقطة فعلية من المنتج على شاشة هاتف</figcaption>
+        <span class="stamp" id="stamp">جاهزة للطباعة</span>
+        <figure class="phone">
+          <img src="demo.png" alt="لقطة شاشة فعلية لأدوات المحل العربي على الهاتف" width="720" height="1480" fetchpriority="high">
+          <figcaption>لقطة فعلية من المنتج على هاتف</figcaption>
         </figure>
       </div>
     </div>
   </div>
 
-  <section class="alt">
+  <section id="tools">
     <div class="wrap">
-      <h2 class="sec">أربع أدوات، كل واحدة تحل وجعاً يومياً</h2>
+      <div class="sec-head"><h2 class="sec">أربع أدوات، كل واحدة تحل وجعاً يومياً</h2><span class="rule" aria-hidden="true"></span></div>
       <p class="lead">صاحب المحل لا يحتاج نظاماً معقداً. يحتاج فاتورة نظيفة، وسعراً يعرف ربحه، وطريقة يطلب بها الزبون بسرعة.</p>
-      <div class="tools">
+      <div class="ledger">
         <article class="tool">
-          <h3>فاتورة قابلة للطباعة</h3>
-          <p>اكتب الأصناف والكميات، والإجمالي يحسب نفسه. اطبعها أو احفظها PDF وأرسلها للزبون.</p>
-          <p class="out">المخرج: فاتورة عربية مرتبة باسم محلك</p>
+          <span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span>
+          <div><h3>فاتورة قابلة للطباعة</h3>
+          <p>اكتب الأصناف والكميات، والإجمالي يحسب نفسه أثناء الكتابة. اطبعها أو احفظها PDF وأرسلها للزبون، مع خصم بالنسبة إن احتجته.</p></div>
+          <span class="out">المخرج: فاتورة عربية باسم محلك</span>
         </article>
         <article class="tool">
-          <h3>عرض سعر سريع</h3>
-          <p>للزبون الذي يسأل «بكم تبيع لي جملة؟» جهّز عرضاً واضحاً بالبنود والأسعار في دقائق.</p>
-          <p class="out">المخرج: عرض سعر جاهز للإرسال</p>
+          <span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h7"/></svg></span>
+          <div><h3>عرض سعر سريع</h3>
+          <p>للزبون الذي يسأل بكم تبيع لي جملة؟ جهّز عرضاً واضحاً بالبنود والأسعار ومدة التنفيذ في دقائق، وانسخه بضغطة.</p></div>
+          <span class="out">المخرج: عرض سعر جاهز للإرسال</span>
         </article>
         <article class="tool">
-          <h3>حاسبة هامش الربح</h3>
-          <p>أدخل سعر الشراء وسعر البيع، واعرف ربحك ونسبته قبل أن توافق على خصم يأكل هامشك.</p>
-          <p class="out">المخرج: الربح والهامش برقم واضح</p>
+          <span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.8"/><circle cx="16.5" cy="16.5" r="2.8"/></svg></span>
+          <div><h3>حاسبة هامش الربح</h3>
+          <p>أدخل سعر الشراء والهامش الذي تريده، واعرف سعر البيع وربحك في القطعة قبل أن توافق على خصم يأكل هامشك.</p></div>
+          <span class="out">المخرج: الربح والهامش برقم واضح</span>
         </article>
         <article class="tool">
-          <h3>رابط طلب واتساب</h3>
-          <p>ولّد رابطاً يفتح محادثة واتساب برسالة طلب جاهزة، وضعه في حساباتك أو على واجهة المحل.</p>
-          <p class="out">المخرج: رابط طلب يختصر أسئلة الزبائن</p>
+          <span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></span>
+          <div><h3>رابط طلب واتساب</h3>
+          <p>ولّد رابطاً يفتح محادثة واتساب برسالة طلب جاهزة، وضعه في حساباتك أو على واجهة المحل.</p></div>
+          <span class="out">المخرج: رابط طلب يختصر أسئلة الزبائن</span>
         </article>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="demo">
     <div class="wrap">
-      <h2 class="sec">كيف تستلم وتشتغل؟</h2>
+      <div class="demo-box">
+        <h2>جرّب بنفسك الآن، من هذه الصفحة</h2>
+        <p class="lead">نفس حسابات الملف الكامل. غيّر الأرقام وشاهد النتيجة فوراً — بلا تسجيل وبلا تنزيل.</p>
+        <div class="demo-grid">
+          <div class="demo-panel">
+            <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.8"/><circle cx="16.5" cy="16.5" r="2.8"/></svg>حاسبة الهامش</h3>
+            <label for="d-cost">سعر الشراء</label>
+            <input id="d-cost" type="number" min="0" value="1000">
+            <label for="d-margin">هامش الربح المطلوب %</label>
+            <input id="d-margin" type="number" value="30">
+            <div class="demo-result" aria-live="polite">
+              <div class="rowline grand"><span>سعر البيع</span><b id="d-price">1,300</b></div>
+              <div class="rowline"><span>الربح في القطعة</span><b id="d-profit">300</b></div>
+              <div class="rowline"><span>الهامش الفعلي من سعر البيع</span><b id="d-effective">23.1%</b></div>
+            </div>
+          </div>
+          <div class="demo-panel">
+            <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg>فاتورة سريعة</h3>
+            <div class="mini-items" id="mini-items">
+              <div class="mini-item">
+                <div><label>الصنف</label><input class="mi-name" value="سكر 1 كجم"></div>
+                <div><label>الكمية</label><input class="mi-qty" type="number" min="0" value="2"></div>
+                <div><label>السعر</label><input class="mi-price" type="number" min="0" value="900"></div>
+              </div>
+              <div class="mini-item">
+                <div><label>الصنف</label><input class="mi-name" value="زيت 1 لتر"></div>
+                <div><label>الكمية</label><input class="mi-qty" type="number" min="0" value="1"></div>
+                <div><label>السعر</label><input class="mi-price" type="number" min="0" value="2400"></div>
+              </div>
+              <div class="mini-item">
+                <div><label>الصنف</label><input class="mi-name" value="أرز 5 كجم"></div>
+                <div><label>الكمية</label><input class="mi-qty" type="number" min="0" value="1"></div>
+                <div><label>السعر</label><input class="mi-price" type="number" min="0" value="3200"></div>
+              </div>
+            </div>
+            <div class="demo-result" aria-live="polite">
+              <div class="rowline grand"><span>إجمالي الفاتورة</span><b id="d-total">7,400</b></div>
+              <div class="rowline"><span>عدد الأصناف</span><b id="d-count">3</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec">كيف تستلم وتشتغل؟</h2><span class="rule" aria-hidden="true"></span></div>
       <p class="lead">ثلاث خطوات، ولا خطوة منها تحتاج خبرة تقنية.</p>
       <div class="steps">
-        <div class="step"><h3>اطلب عبر واتساب</h3><p>اضغط زر الطلب، ونتفق على طريقة الدفع المناسبة لبلدك: حوالة أو تحويل محلي.</p></div>
-        <div class="step"><h3>استلم الملف</h3><p>يصلك ملف واحد مضغوط. افتحه في متصفح هاتفك أو حاسوبك مباشرة.</p></div>
-        <div class="step"><h3>اشتغل دون إنترنت</h3><p>من أول فاتورة، كل شيء على جهازك. لا خادم يتعطل ولا بيانات تخرج من محلك.</p></div>
+        <div class="step"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+          <div><h3>اطلب عبر واتساب</h3><p>اضغط زر الطلب، ونتفق على طريقة الدفع المناسبة لبلدك: حوالة أو تحويل محلي، قبل أي مبلغ.</p></div></div>
+        <div class="step"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></span>
+          <div><h3>استلم الملف</h3><p>يصلك ملف واحد مضغوط. افتحه في متصفح هاتفك أو حاسوبك مباشرة، بلا تثبيت.</p></div></div>
+        <div class="step"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4"/><path d="M6 3h12v6a6 6 0 0 1-12 0z"/><path d="M6 6H3.5a2.5 2.5 0 0 0 2.6 4M18 6h2.5a2.5 2.5 0 0 1-2.6 4"/></svg></span>
+          <div><h3>اشتغل دون إنترنت</h3><p>من أول فاتورة، كل شيء على جهازك. لا خادم يتعطل ولا بيانات تخرج من محلك.</p></div></div>
       </div>
     </div>
   </section>
 
-  <section class="alt">
+  <section id="scope">
     <div class="wrap">
-      <h2 class="sec">ما يشمله الشراء، وما لا يشمله</h2>
+      <div class="sec-head"><h2 class="sec">ما يشمله الشراء، وما لا يشمله</h2><span class="rule" aria-hidden="true"></span></div>
       <p class="lead">نقولها بوضوح قبل الدفع، حتى لا تتفاجأ بعده.</p>
       <div class="scope">
-        <div>
-          <h3>يشمل</h3>
+        <div class="yes">
+          <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg>يشمل</h3>
           <ul>
-            <li>الأدوات الأربع في ملف واحد يعمل دون إنترنت</li>
-            <li>استخدام تجاري لمحل واحد</li>
-            <li>دعم عبر واتساب لأسئلة التشغيل الأولى</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>الأدوات الأربع في ملف واحد يعمل دون إنترنت</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>استخدام تجاري لمحل واحد</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>دعم عبر واتساب لأسئلة التشغيل الأولى</span></li>
           </ul>
         </div>
-        <div>
-          <h3>لا يشمل</h3>
+        <div class="no">
+          <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>لا يشمل</h3>
           <ul>
-            <li>نظام مخزون أو محاسبة كاملة</li>
-            <li>إعادة بيع الملف نفسه أو توزيعه</li>
-            <li>تعديلات برمجية خاصة، تُطلب خدمة منفصلة</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>نظام مخزون أو محاسبة كاملة</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>إعادة بيع الملف نفسه أو توزيعه</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>تعديلات برمجية خاصة، تُطلب خدمة منفصلة</span></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="price-box">
-        <div class="amount">9$ <small>سعر الإطلاق</small></div>
-        <p>دفعة واحدة مقابل أدوات تستعملها كل يوم في محلك. إن لم يعمل الملف على جهازك ولم نصلح المشكلة معاً، نعيد لك مبلغك.</p>
+  <section id="price">
+    <div class="wrap price-wrap">
+      <div class="price-copy">
+        <h2>أدوات تستعملها كل يوم، بسعر فاتورة واحدة من زبائنك</h2>
+        <p>دفعة واحدة مقابل ملف يبقى عندك ويعمل دون إنترنت. لا اشتراك يتجدد، ولا حساب يُغلق، ولا بيانات تغادر محلك.</p>
+        <div class="guarantee">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg>
+          <span><b>ضمان التشغيل:</b> إن لم يعمل الملف على جهازك ولم نصلح المشكلة معاً، نعيد لك مبلغك.</span>
+        </div>
+      </div>
+      <div class="price-receipt">
+        <p class="r-title">أدوات المحل العربي — فاتورة الشراء</p>
+        <table>
+          <tr><td>فاتورة قابلة للطباعة/PDF</td><td class="n">✓</td></tr>
+          <tr><td>عرض سعر سريع</td><td class="n">✓</td></tr>
+          <tr><td>حاسبة هامش الربح</td><td class="n">✓</td></tr>
+          <tr><td>رابط طلب واتساب</td><td class="n">✓</td></tr>
+          <tr><td>يعمل دون إنترنت، لمحل واحد</td><td class="n">✓</td></tr>
+        </table>
+        <div class="amount">9$ <small>سعر الإطلاق — مرة واحدة</small></div>
         <a class="cta" href="https://wa.me/967771796368?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%209%24">اطلب عبر واتساب الآن</a>
         <p class="pay">الدفع بحوالة أو تحويل محلي نتفق عليه في المحادثة قبل أي مبلغ</p>
       </div>
@@ -236,10 +409,58 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 
 <footer>
   <div class="wrap">
-    <span>أدوات المحل العربي — منتج رقمي عربي للمحلات الصغيرة</span>
-    <span>للطلب والدعم: واتساب ‎+967 771 796 368‎</span>
+    <span>أدوات المحل العربي — من عبد العليم الرفيد، مطوّر من ذمار، اليمن.</span>
+    <span>للطلب والدعم: واتساب <span dir="ltr">+967 771 796 368</span></span>
   </div>
 </footer>
 
+<div class="sticky-bar">
+  <div class="p"><b>9$</b><small>مرة واحدة — بلا اشتراك</small></div>
+  <a href="https://wa.me/967771796368?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%209%24">اطلب عبر واتساب</a>
+</div>
+
+<script src="gsap.min.js"></script>
+<script>
+// Live demo — same formulas as the product file
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+function calcMargin(){
+ const c=parseFloat(document.getElementById('d-cost').value)||0;
+ const m=parseFloat(document.getElementById('d-margin').value)||0;
+ const price=c*(1+m/100),profit=price-c;
+ document.getElementById('d-price').textContent=fmt(price);
+ document.getElementById('d-profit').textContent=fmt(profit);
+ document.getElementById('d-effective').textContent=(price?(profit/price*100).toFixed(1):'0')+'%';
+}
+function calcInvoice(){
+ let total=0,count=0;
+ document.querySelectorAll('#mini-items .mini-item').forEach(r=>{
+  const q=parseFloat(r.querySelector('.mi-qty').value)||0;
+  const p=parseFloat(r.querySelector('.mi-price').value)||0;
+  if(q>0&&p>=0&&r.querySelector('.mi-name').value.trim()){total+=q*p;count++;}
+ });
+ document.getElementById('d-total').textContent=fmt(total);
+ document.getElementById('d-count').textContent=count;
+}
+document.querySelectorAll('#demo input').forEach(i=>i.addEventListener('input',()=>{calcMargin();calcInvoice();}));
+calcMargin();calcInvoice();
+
+// Motion: one orchestrated entrance, stamp, quiet reveals
+if(window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+ tl.from('header',{y:-22,autoAlpha:0,duration:.5})
+   .from('.hero-copy > *',{y:30,autoAlpha:0,duration:.6,stagger:.09},'-=.2')
+   .from('#hero-receipt',{y:46,autoAlpha:0,rotate:-5,duration:.7},'-=.45')
+   .from('.phone',{y:52,autoAlpha:0,rotate:6,duration:.7},'-=.55')
+   .from('#stamp',{scale:2,autoAlpha:0,rotate:4,duration:.38,ease:'power4.in'},'-=.25')
+   .to('#stamp',{rotate:-9,duration:.16,ease:'power2.out'});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+   gsap.fromTo(e.target,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.65,ease:'power3.out',clearProps:'transform,opacity,visibility'});
+   io.unobserve(e.target);
+  }
+ }),{threshold:.05});
+ document.querySelectorAll('main section').forEach(el=>io.observe(el));
+}
+</script>
 </body>
 </html>
