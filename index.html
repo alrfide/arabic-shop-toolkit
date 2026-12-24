@@ -47,7 +47,7 @@ section{padding:56px 0}
 /* receipt */
 .receipt{background:#fff;border:1px solid #E2D9C6;padding:24px 24px 30px;box-shadow:0 18px 40px rgba(18,38,46,.14);position:relative;
  clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),97.5% 100%,95% calc(100% - 10px),92.5% 100%,90% calc(100% - 10px),87.5% 100%,85% calc(100% - 10px),82.5% 100%,80% calc(100% - 10px),77.5% 100%,75% calc(100% - 10px),72.5% 100%,70% calc(100% - 10px),67.5% 100%,65% calc(100% - 10px),62.5% 100%,60% calc(100% - 10px),57.5% 100%,55% calc(100% - 10px),52.5% 100%,50% calc(100% - 10px),47.5% 100%,45% calc(100% - 10px),42.5% 100%,40% calc(100% - 10px),37.5% 100%,35% calc(100% - 10px),32.5% 100%,30% calc(100% - 10px),27.5% 100%,25% calc(100% - 10px),22.5% 100%,20% calc(100% - 10px),17.5% 100%,15% calc(100% - 10px),12.5% 100%,10% calc(100% - 10px),7.5% 100%,5% calc(100% - 10px),2.5% 100%,0 calc(100% - 10px))}
-.receipt h3{text-align:center;color:var(--green);font-size:20px}
+.receipt .receipt-title{text-align:center;color:var(--green);font-size:20px;font-weight:700;margin:1em 0}
 .receipt .shop{text-align:center;color:var(--mut);font-size:14px;border-bottom:2px dashed #D8CBAE;padding-bottom:10px;margin-bottom:12px}
 .r-row{display:flex;justify-content:space-between;font-size:16px;padding:5px 0}
 .r-total{border-top:2px dashed #D8CBAE;margin-top:10px;padding-top:10px;font-size:20px;font-weight:700;color:var(--green)}
@@ -125,7 +125,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:15px;text-align:center}
     </div>
    </div>
    <div class="receipt" aria-label="مثال فاتورة">
-    <h3>فاتورة بيع</h3>
+    <p class="receipt-title">فاتورة بيع</p>
     <div class="shop">محل النور للمواد الغذائية — مثال توضيحي</div>
     <div class="r-row"><span>أرز بسمتي × <span class="num">2</span></span><span class="num">90.00</span></div>
     <div class="r-row"><span>زيت طبخ × <span class="num">1</span></span><span class="num">35.00</span></div>
